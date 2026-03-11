@@ -42,7 +42,7 @@ class Eye:
         
         py5.begin_shape()
         # Outer boundary of the mask: just slightly larger than the eyeball (clockwise)
-        for i in range(361):
+        for i in range(0, 361, 15): # Otimizado: pulos de 15 graus reduzem o custo de 360 para 24 vértices
             angle = py5.radians(i)
             py5.vertex(101 * py5.cos(angle), 51 * py5.sin(angle))
             
@@ -50,7 +50,7 @@ class Eye:
         # Inner boundary of the mask: the opening of the eye (counter-clockwise)
         # h goes from 100 (open) to 0 (closed)
         h_opening = max(h, 0.1) # prevent exact 0 which could cause drawing glitches
-        for i in range(360, -1, -1):
+        for i in range(360, -1, -15): # Otimizado: gera 24 vértices em vez de 360
             angle = py5.radians(i)
             py5.vertex(100 * py5.cos(angle), (h_opening / 2.0) * py5.sin(angle))
         py5.end_contour()
