@@ -34,29 +34,27 @@ class Eye:
         py5.circle(20, -15, 15)
         
         # Draw the eyelids as a mask over the white of the eye using a contour hole
-        # Draw the eyelids as simple overlapping rectangles over the top and bottom
-        # This is VASTLY more performant than generating 720 vertices per frame per eye!
-        # The eye is 200 pixels wide and 100 pixels tall.
-        # h represents the 'closed' amount logic:
-        # h=100 -> fully open
-        # h=0 -> fully closed
+        # Outer shape limits the mask to the eye's physical boundary (202x102)
+        # Inner contour creates the opening of the eye (200 x h)
         
         py5.fill(250, 220, 200) # Background/skin color
         py5.no_stroke()
         
-        # We need to cover the areas above and below the current 'opening' (h)
-        cover_amount = (100.0 - h) / 2.0
-        
-        # To maintain the curved illusion of the eyelid, we can just draw 
-        # flattened ellipses of the background color that encroach from top and bottom.
-        
-        # Top eyelid
-        # Center is at (0, -50 - cover_amount)
-        # Width needs to cover the eye (210), height is 100 + cover_amount*2
-        py5.ellipse(0, -50 - cover_amount - 10, 220, 120 + cover_amount*2)
-        
-        # Bottom eyelid
-        py5.ellipse(0, 50 + cover_amount + 10, 220, 120 + cover_amount*2)
+        py5.begin_shape()
+        # Outer boundary of the mask: just slightly larger than the eyeball (clockwise)
+        for i in range(361):
+            angle = py5.radians(i)
+            py5.vertex(101 * py5.cos(angle), 51 * py5.sin(angle))
+            
+        py5.begin_contour()
+        # Inner boundary of the mask: the opening of the eye (counter-clockwise)
+        # h goes from 100 (open) to 0 (closed)
+        h_opening = max(h, 0.1) # prevent exact 0 which could cause drawing glitches
+        for i in range(360, -1, -1):
+            angle = py5.radians(i)
+            py5.vertex(100 * py5.cos(angle), (h_opening / 2.0) * py5.sin(angle))
+        py5.end_contour()
+        py5.end_shape(py5.CLOSE)
         
         py5.pop_matrix()
 
