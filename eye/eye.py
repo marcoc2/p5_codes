@@ -11,6 +11,12 @@ class Eye:
         py5.push_matrix()
         py5.translate(self.x, self.y)
         
+        # Faz o olho pulsar de tamanho suavemente
+        # O seno (sin) varia de -1 a 1. Ajustando para 0 a 1 e aplicando a escala (0.5x até 1.0x)
+        pulse_amount = (py5.sin((py5.frame_count + self.frame_offset) * 0.05) + 1) / 2.0
+        scale_factor = 0.5 + (0.5 * pulse_amount)
+        py5.scale(scale_factor)
+        
         # Calculate blinking cycle with the individual offset
         ciclo = (py5.frame_count + self.frame_offset) % 120
         h = 100.0

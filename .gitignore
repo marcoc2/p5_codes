@@ -1,3 +1,6 @@
 venv-p5/
 __pycache__/
 .vscode/
+.venv/
+.claude/
+media/
